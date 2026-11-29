@@ -69,5 +69,30 @@ ${pages
 `
 );
 fs.writeFileSync(path.join(dist, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`);
+// The site used to live at /my-portfolio/ (before the repo became Annibadakh.github.io).
+// Each old page gets a redirect page so shared links and search results still land on the right page.
+const LEGACY = "/my-portfolio";
+const redirectHtml = (target) => `<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Moved to ${target}</title>
+    <link rel="canonical" href="${target}" />
+    <meta name="robots" content="noindex, follow" />
+    <meta http-equiv="refresh" content="0; url=${target}" />
+    <script>location.replace(${JSON.stringify(target)} + location.hash);</script>
+  </head>
+  <body>
+    <p>This page has moved to <a href="${target}">${target}</a>.</p>
+  </body>
+</html>
+`;
+for (const page of pages) {
+  const dir = path.join(dist, LEGACY, page.path);
+  fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(path.join(dir, "index.html"), redirectHtml(`${SITE_URL}${page.path}`));
+}
+console.log(`wrote ${pages.length} redirects from ${LEGACY}/`);
+
 fs.rmSync(path.join(root, "dist-ssr"), { recursive: true, force: true });
 console.log("wrote 404.html, sitemap.xml, robots.txt");
