@@ -61,7 +61,7 @@ export default function Experience() {
                   ))}
                 </div>
                 {job.caseStudy && (
-                  <Link to={`/case-studies/${job.caseStudy}`} className="link inline-flex items-center gap-1 text-sm font-semibold">
+                  <Link to={`/case-studies/${job.caseStudy}/`} className="link inline-flex items-center gap-1 text-sm font-semibold">
                     Read the case study <ArrowUpRight size={15} />
                   </Link>
                 )}

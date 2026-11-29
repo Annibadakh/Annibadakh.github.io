@@ -18,8 +18,17 @@ const home = {
   type: "website",
 };
 
+export const caseStudiesIndex = {
+  path: "/case-studies/",
+  title: "Case studies | Aniket Badakh, Software Engineer",
+  description:
+    "Software engineering case studies by Aniket Badakh: Razorpay payments, event-driven WhatsApp messaging on AWS, QR-tracked logistics and a privacy-first WhatsApp assistant.",
+  type: "collection",
+};
+
 export const pages = [
   home,
+  caseStudiesIndex,
   ...caseStudies.map((cs) => ({
     path: `/case-studies/${cs.slug}/`,
     title: `${cs.title} case study | Aniket Badakh`,
@@ -49,8 +58,40 @@ const person = {
 };
 
 // JSON-LD for a page: ProfilePage + Person on the home page, Article on case studies.
+const crumb = (items) => ({
+  "@type": "BreadcrumbList",
+  itemListElement: items.map(([name, path], i) => ({ "@type": "ListItem", position: i + 1, name, item: `${SITE_URL}${path}` })),
+});
+
 export function structuredData(page) {
   const website = { "@type": "WebSite", "@id": `${SITE_URL}/#website`, url: `${SITE_URL}/`, name: profile.name, inLanguage: "en" };
+  if (page.type === "collection") {
+    return {
+      "@context": "https://schema.org",
+      "@graph": [
+        website,
+        person,
+        {
+          "@type": "CollectionPage",
+          url: `${SITE_URL}${page.path}`,
+          name: page.title,
+          description: page.description,
+          author: { "@id": `${SITE_URL}/#person` },
+          inLanguage: "en",
+          mainEntity: {
+            "@type": "ItemList",
+            itemListElement: caseStudies.map((cs, i) => ({
+              "@type": "ListItem",
+              position: i + 1,
+              url: `${SITE_URL}/case-studies/${cs.slug}/`,
+              name: cs.title,
+            })),
+          },
+        },
+        crumb([["Home", "/"], ["Case studies", "/case-studies/"]]),
+      ],
+    };
+  }
   if (page.type === "article") {
     const cs = caseStudies.find((c) => c.slug === page.slug);
     return {
@@ -67,7 +108,9 @@ export function structuredData(page) {
           author: { "@id": `${SITE_URL}/#person` },
           keywords: cs.stack.join(", "),
           inLanguage: "en",
+          isPartOf: { "@type": "CollectionPage", url: `${SITE_URL}/case-studies/` },
         },
+        crumb([["Home", "/"], ["Case studies", "/case-studies/"], [cs.title, page.path]]),
       ],
     };
   }

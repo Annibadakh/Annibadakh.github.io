@@ -27,7 +27,7 @@ function ProjectLinks({ p }) {
         </span>
       )}
       {p.caseStudy && (
-        <Link to={`/case-studies/${p.caseStudy}`} className="inline-flex items-center gap-1 text-sm font-semibold text-accent-ink hover:underline">
+        <Link to={`/case-studies/${p.caseStudy}/`} className="inline-flex items-center gap-1 text-sm font-semibold text-accent-ink hover:underline">
           Case study <ArrowUpRight size={15} />
         </Link>
       )}

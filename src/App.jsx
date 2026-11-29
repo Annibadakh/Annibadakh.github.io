@@ -2,6 +2,7 @@ import { BrowserRouter, Route, Routes } from "react-router-dom";
 import Layout from "./components/layout/Layout";
 import Home from "./pages/Home";
 import CaseStudy from "./pages/CaseStudy";
+import CaseStudiesPage from "./pages/CaseStudies";
 import NotFound from "./pages/NotFound";
 import { basename } from "./utils/basename";
 
@@ -11,6 +12,7 @@ export function AppRoutes() {
     <Routes>
       <Route element={<Layout />}>
         <Route index element={<Home />} />
+        <Route path="case-studies" element={<CaseStudiesPage />} />
         <Route path="case-studies/:slug" element={<CaseStudy />} />
         <Route path="*" element={<NotFound />} />
       </Route>

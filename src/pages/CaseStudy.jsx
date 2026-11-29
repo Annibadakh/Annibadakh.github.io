@@ -35,7 +35,7 @@ export default function CaseStudy() {
 
   return (
     <article className="container py-12 sm:py-16">
-      <Link to="/#case-studies" className="inline-flex items-center gap-1.5 text-sm text-muted hover:text-accent-ink">
+      <Link to="/case-studies/" className="inline-flex items-center gap-1.5 text-sm text-muted hover:text-accent-ink">
         <ArrowLeft size={15} /> All case studies
       </Link>
 
@@ -84,7 +84,7 @@ export default function CaseStudy() {
 
         <Block eyebrow="Architecture" title="How it fits together">
           <ArchitectureDiagram lanes={cs.architecture} />
-          <p className="mt-3 text-xs text-muted">Simplified view. Highlighted boxes carry the core logic.</p>
+          <p className="mt-3 text-xs text-muted">{cs.architectureNote ?? "Simplified view. Highlighted boxes carry the core logic."}</p>
         </Block>
 
         <Block eyebrow="Key flows">
@@ -132,7 +132,7 @@ export default function CaseStudy() {
 
       {next && next.slug !== cs.slug && (
         <Link
-          to={`/case-studies/${next.slug}`}
+          to={`/case-studies/${next.slug}/`}
           className="card mt-6 flex items-center justify-between gap-4 p-6 transition hover:border-accent"
         >
           <div>

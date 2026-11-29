@@ -21,7 +21,7 @@ function headTags(page, { noindex = false } = {}) {
     `<meta name="description" content="${esc(page.description)}" />`,
     `<link rel="canonical" href="${url}" />`,
     `<meta name="robots" content="${noindex ? "noindex, follow" : "index, follow, max-image-preview:large"}" />`,
-    `<meta property="og:type" content="${page.type === "article" ? "article" : "profile"}" />`,
+    `<meta property="og:type" content="${page.type === "article" ? "article" : page.path === "/" ? "profile" : "website"}" />`,
     `<meta property="og:site_name" content="Aniket Badakh" />`,
     `<meta property="og:locale" content="en_IN" />`,
     `<meta property="og:url" content="${url}" />`,
@@ -31,7 +31,7 @@ function headTags(page, { noindex = false } = {}) {
     `<meta property="og:image:width" content="1200" />`,
     `<meta property="og:image:height" content="630" />`,
     `<meta property="og:image:alt" content="Aniket Badakh, software engineer" />`,
-    page.type !== "article" ? `<meta property="profile:first_name" content="Aniket" />\n    <meta property="profile:last_name" content="Badakh" />` : "",
+    page.path === "/" ? `<meta property="profile:first_name" content="Aniket" />\n    <meta property="profile:last_name" content="Badakh" />` : "",
     `<meta name="twitter:card" content="summary_large_image" />`,
     `<meta name="twitter:title" content="${esc(page.title)}" />`,
     `<meta name="twitter:description" content="${esc(page.description)}" />`,
@@ -63,7 +63,7 @@ fs.writeFileSync(
   `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${pages
-  .map((p) => `  <url>\n    <loc>${SITE_URL}${p.path}</loc>\n    <lastmod>${today}</lastmod>\n    <priority>${p.path === "/" ? "1.0" : "0.8"}</priority>\n  </url>`)
+  .map((p) => `  <url>\n    <loc>${SITE_URL}${p.path}</loc>\n    <lastmod>${today}</lastmod>\n    <priority>${p.path === "/" ? "1.0" : p.type === "collection" ? "0.9" : "0.8"}</priority>\n  </url>`)
   .join("\n")}
 </urlset>
 `

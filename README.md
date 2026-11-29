@@ -39,7 +39,9 @@ Files in `public/` are linked through `asset()` in `src/utils/asset.js` so they 
    and a `noindex` `404.html`.
 
 Page titles, descriptions, the canonical site URL and structured data live in `src/data/seo.js`.
-Adding a case study to `src/data/caseStudies.js` adds its page, sitemap entry and metadata automatically.
+Adding a case study to `src/data/caseStudies.js` adds its page, a card on `/case-studies/`, a sitemap entry and
+metadata automatically. Set `featured: true` on the two that should also appear on the home page. These pages are
+public, so describe what a system guarantees, not exact limits, thresholds or validation rules.
 The social preview image is `public/og-image.png` (1200×630).
 
 ## Where to edit content

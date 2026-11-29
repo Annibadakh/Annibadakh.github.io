@@ -29,7 +29,9 @@ export default function Header() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const { pathname } = useLocation();
-  const active = useActiveSection(pathname === "/");
+  const onHome = pathname === "/";
+  const section = useActiveSection(onHome);
+  const active = onHome ? section : pathname.startsWith("/case-studies") ? "case-studies" : "";
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -65,7 +67,7 @@ export default function Header() {
 
         <nav className="hidden items-center gap-1 lg:flex" aria-label="Main">
           {navLinks.map((l) => (
-            <Link key={l.id} to={`/#${l.id}`} className={linkCls(l.id)}>
+            <Link key={l.id} to={l.to ?? `/#${l.id}`} className={linkCls(l.id)}>
               {l.label}
             </Link>
           ))}
@@ -95,7 +97,7 @@ export default function Header() {
             {navLinks.map((l) => (
               <Link
                 key={l.id}
-                to={`/#${l.id}`}
+                to={l.to ?? `/#${l.id}`}
                 onClick={() => setOpen(false)}
                 className={`rounded-lg px-3 py-2.5 ${active === l.id ? "bg-chip text-ink" : "text-muted"}`}
               >
