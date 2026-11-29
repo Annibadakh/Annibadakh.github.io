@@ -1,4 +1,4 @@
-# Builds the site and publishes it to GitHub Pages (annibadakh.github.io/my-portfolio) on every push to main.
+# Builds the site and publishes it to GitHub Pages (https://annibadakh.github.io/) on every push to main.
 # One-time setup: repo Settings → Pages → Build and deployment → Source: GitHub Actions.
 name: Deploy to GitHub Pages
 
@@ -27,8 +27,6 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
-        env:
-          GITHUB_PAGES: "true"
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

@@ -3,7 +3,7 @@
 Personal portfolio of Aniket Badakh, software engineer (backend & full-stack).
 Built with **React 18, Vite, Tailwind CSS 3, React Router and lucide-react**.
 
-Live at https://annibadakh.github.io/my-portfolio/ (deployed from `main`). The old static HTML/CSS
+Live at https://annibadakh.github.io/ (deployed from `main` of the `Annibadakh.github.io` repo). The old static HTML/CSS
 version is kept on the `old-design` branch.
 
 ## Run locally
@@ -19,14 +19,14 @@ npm run preview   # serve the build
 
 **GitHub Pages (main):** `.github/workflows/deploy-pages.yml` builds and publishes the site on every push to `main`.
 One-time setup: repo Settings → Pages → Build and deployment → Source: **GitHub Actions**.
-The workflow builds with `GITHUB_PAGES=true`, which sets Vite's base path to `/my-portfolio/`, and copies
-`index.html` to `404.html` so deep links such as `/case-studies/...` work.
+The site is served from the domain root, so Vite's base path is `/`. The build prerenders every page and writes
+a `404.html`, so deep links such as `/case-studies/...` work.
 
 **Netlify (optional):** build command `npm run build`, publish directory `dist`. Node version comes from `.nvmrc`.
 `public/_redirects` handles SPA routes. No environment variables are required; optionally set
 `VITE_FORMSPREE_ENDPOINT` (see `.env.example`).
 
-Files in `public/` are linked through `asset()` in `src/utils/asset.js` so they work under either base path.
+Files in `public/` are linked through `asset()` in `src/utils/asset.js` so they follow the base path if it ever changes.
 
 ## SEO
 

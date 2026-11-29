@@ -7,7 +7,7 @@ import { education } from "./achievements";
 
 // Canonical address of the live site (GitHub Pages). Other deploys (Netlify previews)
 // point their canonical tags here so search engines index one copy.
-export const SITE_URL = "https://annibadakh.github.io/my-portfolio";
+export const SITE_URL = "https://annibadakh.github.io";
 export const OG_IMAGE = `${SITE_URL}/og-image.png`;
 
 const home = {
@@ -64,7 +64,14 @@ const crumb = (items) => ({
 });
 
 export function structuredData(page) {
-  const website = { "@type": "WebSite", "@id": `${SITE_URL}/#website`, url: `${SITE_URL}/`, name: profile.name, inLanguage: "en" };
+  const website = {
+    "@type": "WebSite",
+    "@id": `${SITE_URL}/#website`,
+    url: `${SITE_URL}/`,
+    name: profile.name,
+    alternateName: ["Aniket Badakh Portfolio", "aniket.dev"],
+    inLanguage: "en",
+  };
   if (page.type === "collection") {
     return {
       "@context": "https://schema.org",
