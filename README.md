@@ -28,6 +28,20 @@ The workflow builds with `GITHUB_PAGES=true`, which sets Vite's base path to `/m
 
 Files in `public/` are linked through `asset()` in `src/utils/asset.js` so they work under either base path.
 
+## SEO
+
+`npm run build` runs three steps:
+1. `vite build`: the browser app.
+2. `vite build --ssr src/entry-server.jsx`: a server bundle of the same app.
+3. `scripts/prerender.mjs`: renders every page to static HTML so search engines and link previews see the
+   full content without running JavaScript. It also writes per-page `<title>`, description, canonical URL,
+   Open Graph / Twitter tags and JSON-LD (Person, ProfilePage, Article), plus `sitemap.xml`, `robots.txt`
+   and a `noindex` `404.html`.
+
+Page titles, descriptions, the canonical site URL and structured data live in `src/data/seo.js`.
+Adding a case study to `src/data/caseStudies.js` adds its page, sitemap entry and metadata automatically.
+The social preview image is `public/og-image.png` (1200×630).
+
 ## Where to edit content
 
 All text lives in `src/data/`, so most updates don't touch JSX:

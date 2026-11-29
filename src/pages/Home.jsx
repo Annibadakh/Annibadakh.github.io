@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { homeTitle } from "../data/seo";
 import Hero from "../sections/Hero";
 import Stats from "../sections/Stats";
 import About from "../sections/About";
@@ -12,7 +13,7 @@ import Contact from "../sections/Contact";
 
 export default function Home() {
   useEffect(() => {
-    document.title = "Aniket Badakh · Software Engineer";
+    document.title = homeTitle;
   }, []);
 
   return (

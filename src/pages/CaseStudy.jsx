@@ -6,6 +6,7 @@ import ExternalLink from "../components/ui/ExternalLink";
 import { GithubIcon } from "../components/ui/BrandIcons";
 import { caseStudies, findCaseStudy } from "../data/caseStudies";
 import NotFound from "./NotFound";
+import { caseStudyTitle } from "../data/seo";
 
 function Block({ eyebrow, title, children }) {
   return (
@@ -24,7 +25,7 @@ export default function CaseStudy() {
   const cs = findCaseStudy(slug);
 
   useEffect(() => {
-    if (cs) document.title = `${cs.title} · Case study · Aniket Badakh`;
+    if (cs) document.title = caseStudyTitle(cs);
   }, [cs]);
 
   if (!cs) return <NotFound />;

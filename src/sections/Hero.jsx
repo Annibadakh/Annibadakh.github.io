@@ -89,7 +89,7 @@ export default function Hero() {
           <div className="relative z-10 order-1 mt-1 flex justify-center sm:-mt-10 lg:order-2 lg:-mt-24">
             <img
               src={portrait}
-              alt={`Portrait of ${profile.name}`}
+              alt={`${profile.name}, software engineer`}
               width="900"
               height="1125"
               style={portraitMask}
